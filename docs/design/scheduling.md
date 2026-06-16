@@ -2,8 +2,8 @@
 title: スケジュール・通知設計
 area: scheduling
 status: draft
-relatedIssues: []
-updated: 2026-06-16
+relatedIssues: [9]
+updated: 2026-06-17
 kind: other
 ---
 
@@ -16,6 +16,9 @@ kind: other
 - **`background.ts`（service worker）**: 右クリックメニュー登録、`alarms.onAlarm` の受信、`notifications.create`。
 - **`browser.alarms`**: 各 SavedItem の `scheduledAt` に対応する alarm を登録（alarm 名＝アイテム id）。
 - **`browser.notifications`**: 時刻到来時のリマインド。クリックで該当 URL を開く。
+- **`lib/schedule.ts`（#9 で新設）**: 再表示プリセット（`later-today`/`tomorrow`/`this-weekend`/`next-week`/`custom`）＋基準時刻 → `scheduledAt`(ISO・端末ローカル TZ) を計算する純粋関数。保存（#9）・将来の編集で共有する。
+
+> **スコープ境界（#9 と F2）**: 保存（#9）は `lib/schedule.ts` で `scheduledAt` を計算して `storage.local` に保存するまでを担う。**下図の `alarms.create` 登録・通知発火は F2（スケジュール）の責務**で、#9 では未実装（#9 で保存したアイテムは F2 実装で通知対象になる）。
 
 ## データフロー・主要シーケンス
 
@@ -44,5 +47,6 @@ sequenceDiagram
 
 - **`setTimeout` ではなく `browser.alarms`**: SW 停止で `setTimeout` は失われるため、時刻到来で SW を起こせる `alarms` を使う（MV3 の定石）。
 - **クロスブラウザ**: `browser.*` polyfill を使い Chrome / Firefox 双方で同一実装にする。
+- **プリセットが過去時刻になりうる（#9）**: `later-today`（+3 時間）や `this-weekend`（当日が土曜で朝 9 時を過ぎている等）は基準時刻によって過去の `scheduledAt` を返しうる。これは不正ではなく、**過去分は F2 の「逃した通知の回収」（起動時に超過分をまとめて通知）で扱う**前提（保存時点では時刻計算のみを担うため `computeScheduledAt` 側では過去を弾かない）。
 
 > 本領域は `frontend-reviewer` ではなく `extension-reviewer`（MV3/クロスブラウザ専門エージェント）の主担当。

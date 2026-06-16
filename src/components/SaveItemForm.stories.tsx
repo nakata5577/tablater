@@ -48,3 +48,18 @@ export const Saving: Story = {
 export const CustomDateTime: Story = {
   args: { preset: 'custom', customDateTime: '2026-06-20T09:00' },
 };
+
+// #9: 複数タブ選択時のモード切替（「このタブ / 選択 N タブ」）と一括保存ボタン。
+export const BulkSelect: Story = {
+  args: { selectedTabCount: 3, saveScope: 'selected' },
+};
+
+// #9: 同一 URL 既存時のインライン上書き確認（submit ボタンを差し替える）。
+export const OverwriteConfirm: Story = {
+  args: { confirmingOverwrite: true },
+};
+
+// #9: 保存完了の成功表示（role="status"）。
+export const SaveSuccess: Story = {
+  args: { successMessage: '保存しました' },
+};
