@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "TabLater — Read it Later Scheduler"
+  },
+  "extDescription": {
+    "message": "Save tabs to read later, scheduled with reminders, organized by projects and tags."
+  },
+  "savePopupTitle": {
+    "message": "Save for later"
+  }
+}

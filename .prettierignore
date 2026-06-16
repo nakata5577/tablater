@@ -1,0 +1,8 @@
+.output
+.wxt
+node_modules
+storybook-static
+dist
+coverage
+docs-site
+pnpm-lock.yaml

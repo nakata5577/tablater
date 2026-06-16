@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "TabLater — 後で読むスケジューラ"
+  },
+  "extDescription": {
+    "message": "タブを「後で読む」として保存し、再表示時刻のリマインダーとプロジェクト・タグで整理します。"
+  },
+  "savePopupTitle": {
+    "message": "後で読むに保存"
+  }
+}

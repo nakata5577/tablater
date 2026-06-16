@@ -1,0 +1,53 @@
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── エディタ / IDE ──
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# ── ログ / 一時ファイル ──
+*.log
+logs/
+tmp/
+*.tmp
+
+# ── 環境変数・秘密情報 ──
+.env
+.env.*
+!.env.example
+
+# ── 依存 / ビルド成果物（言語別。/project-setup が言語に応じて追記する）──
+# ※ロックファイル（package-lock.json / uv.lock / Cargo.lock 等）は無視しない＝コミットする（.claude/rules/git-workflow.md「依存ロックファイル」）
+node_modules/
+dist/
+build/
+out/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── WXT / ブラウザ拡張ビルド成果物（ロックファイル pnpm-lock.yaml は無視しない＝コミット）──
+.output/
+.wxt/
+*.zip
+web-ext-artifacts/
+
+# ── Storybook ビルド成果物 ──
+storybook-static/
+
+# ── Claude Code（ローカル設定はコミットしない）──
+.claude/settings.local.json
+# hookify のローカルルール（.claude/hookify.<name>.local.md）はコミットしない
+.claude/*.local.md
+# /remember・継続メモリのハンドオフ記録（チームで共有する場合はこの行を外す）
+.remember/

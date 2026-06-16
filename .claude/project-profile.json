@@ -1,0 +1,53 @@
+{
+  "$schema": "./project-profile.schema.json",
+  "templateVersion": "v1.6.1",
+  "templateOrigin": "",
+  "name": "TabLater",
+  "kind": "web",
+  "languages": ["typescript"],
+  "packageManager": "pnpm",
+  "commands": {
+    "build": "pnpm build",
+    "test": "pnpm test",
+    "dev": "pnpm storybook",
+    "lint": "pnpm lint",
+    "format": "pnpm format",
+    "migration": "",
+    "integrationTest": "",
+    "coverage": "",
+    "deploy": ""
+  },
+  "vcsHost": "github",
+  "defaultBranch": "develop",
+  "protectedBranches": ["develop", "main"],
+  "protectedGlobs": ["**/.wxt/**", "**/.output/**", "**/storybook-static/**"],
+  "frontendDir": "src",
+  "frontendDirs": [],
+  "checks": [
+    { "match": "**/*.ts", "command": "pnpm compile", "cwdFromRoot": true, "timeout": 180 },
+    { "match": "**/*.tsx", "command": "pnpm compile", "cwdFromRoot": true, "timeout": 180 },
+    { "match": "**/src/**/*.tsx", "command": "pnpm exec eslint src", "cwdFromRoot": true, "timeout": 120 }
+  ],
+  "services": [],
+  "commitMessage": {
+    "enabled": true,
+    "types": ["feat", "fix", "docs", "style", "refactor", "perf", "test", "chore", "build", "ci", "revert"],
+    "requireScope": true,
+    "requireBody": true,
+    "bodyExemptTypes": [],
+    "footer": "Refs",
+    "ticketBranchPattern": "^[a-z]+/(\\d+)-"
+  },
+  "designDoc": {
+    "enabled": true,
+    "dir": "docs/design",
+    "enforceTypes": ["feat", "fix"],
+    "escapeKeyword": "Design: none"
+  },
+  "docsSite": {
+    "enabled": true,
+    "dir": "docs-site",
+    "designGlob": "docs/design",
+    "checkCommand": ["npm", "run", "check"]
+  }
+}
