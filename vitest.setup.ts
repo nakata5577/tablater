@@ -1,6 +1,16 @@
 // Testing Library の jest-dom マッチャ（toBeInTheDocument 等）を vitest の expect に拡張する。
 import '@testing-library/jest-dom/vitest';
 
+// 各テスト後に Testing Library がマウントした DOM を破棄する。
+// vitest の globals を使わない方針（各テストで明示 import）のため自動クリーンアップが
+// 登録されず、render が累積して getByRole が複数要素に当たる。明示的に登録する。
+import { afterEach } from 'vitest';
+import { cleanup } from '@testing-library/react';
+
+afterEach(() => {
+  cleanup();
+});
+
 // navigator.locks の最小ポリフィル。
 // 実装（src/lib/storage.ts）は read-modify-write の競合対策に Web Locks API
 // （navigator.locks.request('tablater:write', cb)）を使う設計だが、jsdom には navigator.locks が無い。
