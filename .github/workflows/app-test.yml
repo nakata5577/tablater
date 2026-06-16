@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # --- 言語セットアップ（pnpm + Node。/project-setup が commands 確定時に有効化）---
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
       - uses: actions/setup-node@v5
